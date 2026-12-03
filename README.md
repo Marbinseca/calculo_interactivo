@@ -92,7 +92,7 @@ calculo_interactivo/
 
 Requisitos Previos
 
-- Python 3.12 o superior
+- Python 3.12.x
 - uv (recomendado) o pip
 
 Pasos para Ejecutar Localmente
@@ -144,7 +144,7 @@ http://127.0.0.1:8050
 
 La aplicación está publicada y lista para ser utilizada directamente desde el navegador, sin necesidad de instalar nada:
 
-**👉 [Acceder a Cálculo Interactivo](https://TU-ENLACE-AQUI.plotly.app)**
+**👉 [Acceder a Cálculo Interactivo](https://4109cd87-ca66-42d7-80a5-4e99951564dc.plotly.app/)**
 
 > **Nota para docentes:** Si la aplicación muestra el mensaje *"App is stopped"*, es porque el plan gratuito de Plotly Cloud suspende las apps inactivas. Solo debe ingresar a [cloud.plotly.com](https://cloud.plotly.com), buscar la aplicación y hacer clic en **Actions > Start** para reactivarla. Se recomienda hacerlo unos minutos antes de iniciar la clase.
 

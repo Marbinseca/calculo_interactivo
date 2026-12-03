@@ -7,7 +7,13 @@ authors = [
     { name = "MSeca", email = "marbinsecagomez@gmail.com" }
 ]
 requires-python = ">=3.12,<3.13"
-dependencies = []
+dependencies = [
+    "dash",
+    "dash-bootstrap-components",
+    "sympy",
+    "numpy",
+    "plotly",
+]
 
 [project.scripts]
 calculo-interactivo = "calculo_interactivo:main"
