@@ -1,6 +1,6 @@
 from dash import html, dcc, Input, Output, State, no_update
 import plotly.graph_objects as go
-from calculo_interactivo.config import ROJO, NARANJA, AMARILLO, GRIS_OSCURO, GRIS_TEXTO, GRIS_MEDIO, NEGRO
+from calculo_interactivo.config import ROJO, NARANJA, AMARILLO, GRIS_OSCURO, GRIS_TEXTO
 from calculo_interactivo.logic.calculo import (
     calcular_derivada, generar_datos_grafica, calcular_recta_tangente
 )
@@ -16,7 +16,7 @@ def registrar_callbacks_derivadas(app):
         Output("grafica-derivada", "figure"),
         Output("store-funcion", "data"),
         Input("btn-derivar", "n_clicks"),
-        State("input-funcion", "value"),
+        State({"type": "input-funcion", "module": "derivadas"}, "value"), # <-- ID dinámico
         prevent_initial_call=True
     )
     def procesar_derivada(n_clicks, funcion_str):
@@ -45,13 +45,9 @@ def registrar_callbacks_derivadas(app):
         if not error_graf:
             fig.add_trace(go.Scatter(x=x_vals, y=y_f, name="f(x)", line=dict(color=NARANJA, width=3)))
             fig.add_trace(go.Scatter(x=x_vals, y=y_df, name="f'(x)", line=dict(color=AMARILLO, width=2, dash="dot")))
-            
             fig.update_layout(
-                template="plotly_dark",
-                plot_bgcolor=GRIS_OSCURO,
-                paper_bgcolor=GRIS_OSCURO,
-                font=dict(color=GRIS_TEXTO),
-                margin=dict(l=20, r=20, t=40, b=20),
+                template="plotly_dark", plot_bgcolor=GRIS_OSCURO, paper_bgcolor=GRIS_OSCURO,
+                font=dict(color=GRIS_TEXTO), margin=dict(l=20, r=20, t=40, b=20),
                 legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1)
             )
         
@@ -75,7 +71,6 @@ def registrar_callbacks_derivadas(app):
             return no_update, html.Span(f"Error: {error}", style={"color": ROJO}), ""
             
         x_tan, y_tan, m, y0, error_tan = calcular_recta_tangente(f_num, df_num, x0)
-        
         if error_tan:
             return no_update, html.Span(f"Error en tangente: {error_tan}", style={"color": ROJO}), ""
             
@@ -85,13 +80,9 @@ def registrar_callbacks_derivadas(app):
         fig.add_trace(go.Scatter(x=x_vals, y=y_df, name="f'(x)", line=dict(color=AMARILLO, width=2, dash="dot")))
         fig.add_trace(go.Scatter(x=x_tan, y=y_tan, name="Tangente", line=dict(color=VERDE, width=2)))
         fig.add_trace(go.Scatter(x=[x0], y=[y0], mode="markers", name="Punto x0", marker=dict(size=10, color=VERDE)))
-        
         fig.update_layout(
-            template="plotly_dark",
-            plot_bgcolor=GRIS_OSCURO,
-            paper_bgcolor=GRIS_OSCURO,
-            font=dict(color=GRIS_TEXTO),
-            margin=dict(l=20, r=20, t=40, b=20),
+            template="plotly_dark", plot_bgcolor=GRIS_OSCURO, paper_bgcolor=GRIS_OSCURO,
+            font=dict(color=GRIS_TEXTO), margin=dict(l=20, r=20, t=40, b=20),
             legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1)
         )
         
@@ -106,23 +97,22 @@ def registrar_callbacks_derivadas(app):
             html.Div(f"En x₀, la función vale {y0:.2f} y la pendiente es {m:.2f}."),
             html.Div(explicacion, style={"color": AMARILLO})
         ])
-        
-        # Texto fijo para mostrar el valor de x0 arriba a la derecha
-        texto_x0 = f"x₀ = {x0:.1f}"
-        
-        return fig, texto, texto_x0
+        return fig, texto, f"x₀ = {x0:.1f}"
 
-    # CALLBACK 3: Limpiar
+    # CALLBACK 3: Limpiar (Solo limpia los resultados, no el input)
     @app.callback(
-        Output("input-funcion", "value"),
         Output("contenedor-original", "children", allow_duplicate=True),
         Output("contenedor-derivada", "children", allow_duplicate=True),
         Output("resultado-pasos", "children", allow_duplicate=True),
         Output("grafica-derivada", "figure", allow_duplicate=True),
         Output("texto-pendiente", "children", allow_duplicate=True),
         Output("store-funcion", "data", allow_duplicate=True),
+        Output("btn-limpiar", "n_clicks"), # <-- Truco: Limpiamos nuestro propio contador para que vuelva a 0
         Input("btn-limpiar", "n_clicks"),
+        State({"type": "input-funcion", "module": "derivadas"}, "value"),
         prevent_initial_call=True
     )
-    def limpiar_campos(n_clicks):
-        return "", "", "", "", go.Figure(), "", ""
+    def limpiar_campos(n_clicks, texto_actual):
+        if not n_clicks: return no_update, no_update, no_update, no_update, no_update, no_update, no_update
+        # Nota: Ya no vaciamos el input aquí, solo los resultados.
+        return "", "", "", go.Figure(), "", "", 0

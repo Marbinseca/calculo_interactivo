@@ -3,12 +3,12 @@ import dash_bootstrap_components as dbc
 from calculo_interactivo.config import (
     GRIS_OSCURO, GRIS_MEDIO, GRIS_TEXTO, GRIS_SUAVE, AMARILLO, NARANJA, NEGRO
 )
+from calculo_interactivo.components.teclado import crear_teclado
 
 def crear_layout_integrales():
     return html.Div(
         [
             dcc.Store(id="store-funcion-integral"),
-            
             html.H1("Módulo de Integrales", style={"color": AMARILLO, "fontWeight": "700"}),
             html.P("Ingresa una función y ajusta los límites para ver el área bajo la curva.",
                    style={"color": GRIS_SUAVE, "maxWidth": "720px"}),
@@ -17,34 +17,40 @@ def crear_layout_integrales():
             # --- ZONA DE ENTRADA ---
             dbc.Row(
                 [
+                    # Columna Izquierda: Input y Teclado
                     dbc.Col(
-                        dbc.Input(id="input-funcion-integral", placeholder="Ej: x**2 + sin(x)", 
-                                  type="text", value="x**3 - 2*x",
-                                  style={"backgroundColor": GRIS_MEDIO, "color": AMARILLO, "border": f"1px solid {GRIS_SUAVE}"}),
-                        width=6
+                        [
+                            dbc.Input(
+                                id={"type": "input-funcion", "module": "integrales"}, 
+                                placeholder="Ej: x**2 + sin(x)", 
+                                type="text", value="x**3 - 2*x",
+                                style={"backgroundColor": GRIS_MEDIO, "color": AMARILLO, "border": f"1px solid {GRIS_SUAVE}", "marginBottom": "10px"}
+                            ),
+                            crear_teclado("integrales")
+                        ],
+                        width=7
                     ),
+                    # Columna Derecha: Botones Apilados
                     dbc.Col(
-                        dbc.Button("Integrar", id="btn-integrar", color="warning", className="w-100", 
-                                   style={"color": NEGRO, "fontWeight": "bold"}),
-                        width=3
-                    ),
-                    dbc.Col(
-                        dbc.Button("Limpiar", id="btn-limpiar-integral", color="danger", className="w-100", 
-                                   style={"color": "#ffffff", "fontWeight": "bold"}),
-                        width=3
+                        [
+                            dbc.Button("Integrar", id="btn-integrar", color="warning", className="w-100 mb-3", 
+                                       style={"color": NEGRO, "fontWeight": "bold", "padding": "12px"}),
+                            dbc.Button("Limpiar", id="btn-limpiar-integral", color="danger", className="w-100", 
+                                       style={"color": "#ffffff", "fontWeight": "bold", "padding": "12px"})
+                        ],
+                        width=5,
+                        style={"display": "flex", "flexDirection": "column", "justifyContent": "flex-start"}
                     ),
                 ],
                 className="mb-4",
             ),
-
+            
             # --- ZONA DE RESULTADOS Y GRÁFICA ---
             dbc.Row(
                 [
-                    # Columna Izquierda (Gráfica y Sliders)
                     dbc.Col(
                         [
                             dcc.Graph(id="grafica-integral", style={"height": "400px"}),
-                            
                             html.Div([
                                 html.H6("Límite inferior (a)", style={"color": AMARILLO}),
                                 dcc.Slider(
@@ -64,29 +70,23 @@ def crear_layout_integrales():
                         ],
                         width=7
                     ),
-                    
-                    # Columna Derecha (Resultados Matemáticos)
                     dbc.Col(
                         dbc.Card(
                             dbc.CardBody(
                                 [
                                     html.H5("Resultado simbólico", style={"color": AMARILLO, "fontWeight": "bold"}),
-                                    
                                     html.Div([
                                         html.Span("Función original:", style={"color": GRIS_SUAVE, "fontSize": "0.9rem"}),
                                         html.Div(id="cont-integral-f", style={"color": GRIS_TEXTO, "marginTop": "5px"})
                                     ], className="mb-3"),
-                                    
                                     html.Div([
                                         html.Span("Integral indefinida:", style={"color": NARANJA, "fontSize": "0.9rem", "fontWeight": "bold"}),
                                         html.Div(id="cont-integral-indef", style={"color": AMARILLO, "marginTop": "5px"})
                                     ], className="mb-3"),
-
                                     html.Div([
                                         html.Span("Integral definida:", style={"color": NARANJA, "fontSize": "0.9rem", "fontWeight": "bold"}),
                                         html.Div(id="cont-integral-def", style={"color": AMARILLO, "marginTop": "5px"})
                                     ], className="mb-3"),
-                                    
                                     html.Hr(style={"borderColor": GRIS_MEDIO}),
                                     html.H5("Explicación", style={"color": NARANJA, "fontWeight": "bold"}),
                                     html.Div(id="texto-integral", style={"color": GRIS_TEXTO}),

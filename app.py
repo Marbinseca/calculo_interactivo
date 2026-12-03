@@ -8,10 +8,11 @@ from calculo_interactivo.layouts.derivadas import crear_layout_derivadas
 from calculo_interactivo.layouts.integrales import crear_layout_integrales
 from calculo_interactivo.layouts.teoria import crear_layout_teoria
 from calculo_interactivo.layouts.inicio import crear_layout_inicio
-from calculo_interactivo.layouts.limites import crear_layout_limites  # <-- Nuevo
+from calculo_interactivo.layouts.limites import crear_layout_limites  
 from calculo_interactivo.callbacks.derivadas_cb import registrar_callbacks_derivadas
 from calculo_interactivo.callbacks.integrales_cb import registrar_callbacks_integrales
-from calculo_interactivo.callbacks.limites_cb import registrar_callbacks_limites  # <-- Nuevo
+from calculo_interactivo.callbacks.limites_cb import registrar_callbacks_limites
+from calculo_interactivo.callbacks.teclado_cb import registrar_callbacks_teclado 
 
 app = dash.Dash(
     __name__,
@@ -41,13 +42,14 @@ def renderizar_pagina(pathname):
     elif pathname == "/teoria":
         return crear_layout_teoria()
     elif pathname == "/limites":
-        return crear_layout_limites()  # <-- Nuevo
+        return crear_layout_limites()  
     else:
         return crear_layout_inicio()
 
 registrar_callbacks_derivadas(app)
 registrar_callbacks_integrales(app)
-registrar_callbacks_limites(app)  # <-- Nuevo
+registrar_callbacks_limites(app)
+registrar_callbacks_teclado(app)  
 
 if __name__ == "__main__":
     app.run(debug=True)

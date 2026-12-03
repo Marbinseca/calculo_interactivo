@@ -100,7 +100,7 @@ Pasos para Ejecutar Localmente
 1. Clonar el repositorio
 
 ```text
-git clone https://github.com/Marbinseca/calculo-interactivo.git
+git clone https://github.com/Marbinseca/calculo_interactivo.git
 cd calculo-interactivo
 
 ```
@@ -137,6 +137,16 @@ python app.py
 http://127.0.0.1:8050
 
 ``` 
+
+---
+
+## 🚀 Uso en línea
+
+La aplicación está publicada y lista para ser utilizada directamente desde el navegador, sin necesidad de instalar nada:
+
+**👉 [Acceder a Cálculo Interactivo](https://TU-ENLACE-AQUI.plotly.app)**
+
+> **Nota para docentes:** Si la aplicación muestra el mensaje *"App is stopped"*, es porque el plan gratuito de Plotly Cloud suspende las apps inactivas. Solo debe ingresar a [cloud.plotly.com](https://cloud.plotly.com), buscar la aplicación y hacer clic en **Actions > Start** para reactivarla. Se recomienda hacerlo unos minutos antes de iniciar la clase.
 
 ---
 
